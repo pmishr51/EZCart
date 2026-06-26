@@ -1,0 +1,3 @@
+INSERT INTO product_categories (id, name, created_at) VALUES (1,'Mobile',now()),(2,'Tablet',now()),(3,'Laptop',now()),(4,'Monitor',now()),(5,'CSU',now()) ON CONFLICT DO NOTHING;
+INSERT INTO product_inventory (id, quantity, created_at) VALUES (1,100,now()),(2,50,now()),(3,50,now()),(4,75,now()),(5,25,now()) ON CONFLICT DO NOTHING;
+INSERT INTO products (id, name, category_id, inventory_id, price, created_at) VALUES (1,'iPhone 14',1,1,79999,now()),(2,'Galaxy Tab',2,2,44999,now()),(3,'MacBook Air M2',3,3,104999,now()),(4,'Dell UltraSharp Monitor',4,4,28999,now()),(5,'Gaming CPU Cabinet',5,5,6999,now()) ON CONFLICT DO NOTHING;

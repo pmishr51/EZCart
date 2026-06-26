@@ -1,0 +1,29 @@
+server:
+  port: 8080
+spring:
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/ezcart}
+    username: ${DATABASE_USERNAME:postgres}
+    password: ${DATABASE_PASSWORD:Pranav@0112}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+    open-in-view: false
+  sql:
+    init:
+      mode: never
+app:
+  jwt-secret: ${JWT_SECRET:EZCART2026FAKESECRET_0817}
+  razorpay-key-id: ${RAZORPAY_KEY_ID:rzp_test_replace_me}
+  razorpay-key-secret: ${RAZORPAY_KEY_SECRET:replace_me}
+  razorpay-webhook-secret: ${RAZORPAY_WEBHOOK_SECRET:replace_me}
+  ses-from-email: ${SES_FROM_EMAIL:no-reply@ezcart.example}
+  sns-order-topic-arn: ${SNS_ORDER_TOPIC_ARN:}
+cloud:
+  aws:
+    region: ${AWS_REGION:us-east-1}

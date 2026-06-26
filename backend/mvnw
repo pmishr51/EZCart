@@ -1,0 +1,10 @@
+#!/usr/bin/env sh
+if command -v mvn >/dev/null 2>&1; then exec mvn "$@"; fi
+MAVEN_VERSION=3.9.9
+MAVEN_DIR="$HOME/.ezcart/apache-maven-$MAVEN_VERSION"
+if [ ! -x "$MAVEN_DIR/bin/mvn" ]; then
+  mkdir -p "$HOME/.ezcart"
+  curl -L "https://archive.apache.org/dist/maven/maven-3/$MAVEN_VERSION/binaries/apache-maven-$MAVEN_VERSION-bin.tar.gz" -o "$HOME/.ezcart/maven.tgz"
+  tar -xzf "$HOME/.ezcart/maven.tgz" -C "$HOME/.ezcart"
+fi
+exec "$MAVEN_DIR/bin/mvn" "$@"
